@@ -14,7 +14,7 @@
 <meta property="og:description" content="Serviços e agendamento em um conceito de site para barbearia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
 <title>JP Barbearia</title>
 <style>
 :root{color-scheme:light;--paper:#f7f0e3;--ink:#20251d;--line:#c4beaa;--accent:#b73527;--moss:#e0e6d0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
@@ -50,23 +50,35 @@ h1{font-size:clamp(53px,7.4vw,115px)}h2{font-size:clamp(42px,5.8vw,86px)}
 
 .hero h1{hyphens:auto}.service-layout{min-height:0;padding-block:clamp(46px,7vw,100px)}.service-layout h2{font-size:clamp(42px,6vw,83px)}.service-layout .booking{padding:0;background:transparent;gap:9px}.service-layout .booking output{min-height:0;border:1px solid var(--line);padding:13px 16px}.detail{min-height:0}.service-layout .copy-status{min-height:1.15em}
 .hero figure{aspect-ratio:1.05;border-radius:62px 14px 62px 14px}.hero h1{max-width:8ch}.service-band{border-top:1px solid var(--line)}.service-layout{grid-template-columns:.9fr 1.1fr}.service-layout figure{aspect-ratio:1.35}
-.appointment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}.appointment label{display:grid;gap:4px}.appointment input{min-width:0;width:100%;font:inherit;min-height:46px;padding:8px;border:1px solid #818573;border-radius:10px;color:var(--ink);background:#fffef9}.availability{font-size:.85rem;margin:6px 0 0}.booking output{order:1}.booking .copy-status{order:2}</style>
+.appointment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}.appointment label{display:grid;gap:4px}.appointment input{min-width:0;width:100%;font:inherit;min-height:46px;padding:8px;border:1px solid #818573;border-radius:10px;color:var(--ink);background:#fffef9}.availability{font-size:.85rem;margin:6px 0 0}.booking output{order:1}.booking .copy-status{order:2}
+h1,h2{font-family:'Instrument Serif', Georgia, serif;font-weight:400;text-wrap:balance;letter-spacing:-.035em}
+.hero h1{font-size:clamp(54px,7.5vw,96px);line-height:.96}.hero p{max-width:35ch}
+.service-layout h2{font-size:clamp(42px,5.6vw,76px);line-height:1}.brand,.nav a{min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{text-decoration-thickness:2px}section[id],#agendamento{scroll-margin-top:24px}
+.services button{min-height:50px;text-align:left}.services button strong{font-weight:600}
+.service-layout .booking{border-top:1px solid #aeb8ab;margin-top:20px;padding-top:18px}
+.appointment input{min-height:48px;font-size:16px;font-variant-numeric:tabular-nums}.booking #copiar{min-height:52px}
+.watermark{bottom:calc(10px + env(safe-area-inset-bottom));right:calc(10px + env(safe-area-inset-right))}
+@media(max-width:780px){.hero h1{font-size:clamp(49px,11.5vw,72px)}.appointment{gap:8px}.booking #copiar{width:100%}}
+.hero figure{border-radius:48% 48% 12px 12px}.hero h1{max-width:9ch}.service-layout figure{border-radius:12px}
+</style>
+<meta name="demo-revisao" content="acabamento-2">
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
-<header><div class="wrap"><a class="brand" href="#principal">JP Barbearia</a><nav class="nav" aria-label="Navegação principal"><a href="#servicos">Agendar</a><a href="#agendamento">Sua mensagem</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#principal">JP Barbearia</a><nav class="nav" aria-label="Navegação principal"><a href="#servicos">Consultar horário</a></nav></div></header>
 <main id="principal">
 <section class="wrap hero" data-enter>
-  <div class="hero-copy"><span class="kicker">Aldeota, Fortaleza</span><h1>JP Barbearia</h1><p>Escolha um serviço para preparar seu pedido de horário. Rua Pinto Madeira, Aldeota.</p><a class="cta" href="#servicos">Escolher e agendar <span aria-hidden="true">↘</span></a></div>
+  <div class="hero-copy"><h1>JP Barbearia</h1><p>Escolha um serviço para preparar seu pedido de horário. Rua Pinto Madeira, Aldeota.</p><a class="cta" href="#servicos">Consultar horário</a></div>
   <figure><img src="https://images.unsplash.com/photo-1776850476481-2bccba2e35c7?auto=format&amp;fit=crop&amp;q=80&amp;w=1400" alt="Barbeiros atendendo em um salão" width="1200" height="1272" fetchpriority="high" data-source="unsplash" data-subject="barbeiros em um salão"></figure>
 </section>
 <section class="service-band" id="servicos">
   <div class="wrap service-layout">
     <div><h2>Escolha seu serviço</h2><div class="services" role="group" aria-label="Escolher serviço">
-      <button type="button" data-choice="corte de cabelo" aria-pressed="true"><strong>Corte de cabelo</strong><span aria-hidden="true">↗</span></button>
-      <button type="button" data-choice="barba" aria-pressed="false"><strong>Barba</strong><span aria-hidden="true">↗</span></button>
-      <button type="button" data-choice="corte e barba" aria-pressed="false"><strong>Corte e barba</strong><span aria-hidden="true">↗</span></button>
-    </div><p class="detail" id="detalhe" aria-live="polite">Escolha o estilo e ajuste o acabamento com o barbeiro.</p><div class="booking" id="agendamento"><output id="mensagem" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><form id="pedido"><div class="appointment"><label>Dia<input type="date" id="dia" required></label><label>Horário<input type="time" id="hora" required></label></div><button class="cta" id="copiar" type="submit">Copiar pedido <span aria-hidden="true">↗</span></button><p class="availability">A barbearia confirma a disponibilidade.</p></form><span class="copy-status" id="copy-status" role="status"></span></div></div>
+      <button type="button" data-choice="corte de cabelo" aria-pressed="true"><strong>Corte de cabelo</strong></button>
+      <button type="button" data-choice="barba" aria-pressed="false"><strong>Barba</strong></button>
+      <button type="button" data-choice="corte e barba" aria-pressed="false"><strong>Corte e barba</strong></button>
+    </div><p class="detail" id="detalhe" aria-live="polite">Escolha o estilo e ajuste o acabamento com o barbeiro.</p><div class="booking" id="agendamento"><output id="mensagem" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><form id="pedido" autocomplete="off"><div class="appointment"><label>Dia<input type="date" id="dia" name="data" required></label><label>Horário<input type="time" id="hora" name="horario" required></label></div><button class="cta" id="copiar" type="submit">Copiar pedido </button><p class="availability">O horário depende da confirmação da barbearia.</p></form><span class="copy-status" id="copy-status" role="status"></span></div></div>
     <figure><img src="https://images.unsplash.com/photo-1702865272115-5afdbae975af?auto=format&amp;fit=crop&amp;q=78&amp;w=1100" alt="Cadeira de barbearia em frente ao espelho" width="1000" height="1200" loading="lazy" data-source="unsplash" data-subject="cadeira de barbearia"></figure>
   </div>
 </section>
@@ -87,7 +99,8 @@ const localDate = new Intl.DateTimeFormat('fr-CA', {timeZone:'America/Fortaleza'
 const datePart = type => localDate.find(part => part.type === type).value;
 day.min = [datePart('year'), datePart('month'), datePart('day')].join('-');
 function refreshMessage() {
-  const date = day.value.split('-').reverse().join('/');
+  const formatter = new Intl.DateTimeFormat('pt-BR', {dateStyle:'short', timeZone:'UTC'});
+  const date = day.value ? formatter.format(new Date(day.value + 'T12:00:00Z')) : '';
   const requested = date && time.value ? ' para ' + date + ' às ' + time.value : '';
   message.value = 'Oi! Gostaria de agendar ' + currentService + requested + '. Esse horário está disponível?';
   statusMessage.textContent = '';

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<meta name="page-kind" content="place">
+<meta name="description" content="Demonstração de site para barbearias por Jonathas Design.">
+<meta name="theme-color" content="#f7f3e9">
+<meta property="og:title" content="Barbearia na Aldeota | Jonathas Design">
+<meta property="og:description" content="Demonstração de site para barbearias.">
+<title>Barbearia na Aldeota | Jonathas Design</title>
+<style>
+:root { color-scheme: light; color: #241f18; background: #f7f3e9; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; } body { margin: 0; } img { display: block; width: 100%; object-fit: cover; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+header { border-bottom: 1px solid #c7b8a5; } header .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+a { color: inherit; text-underline-offset: .22em; } a:focus-visible { outline: 3px solid #643320; outline-offset: 4px; }
+.skip { position: absolute; top: 12px; left: 12px; transform: translateY(-150%); background: white; padding: 12px; z-index: 2; } .skip:focus { transform: none; }
+.hero, .content { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(24px, 6vw, 80px); padding-block: clamp(36px, 7vw, 96px); }
+.hero { min-height: calc(100svh - 65px); } .hero img { aspect-ratio: 5 / 6; max-height: 590px; } .content img { aspect-ratio: 1; }
+h1,h2 { font-family: Georgia, serif; font-weight: 500; line-height: .99; margin: 0 0 22px; letter-spacing: -.06em; }
+h1 { font-size: clamp(52px, 7vw, 106px); } h2 { font-size: clamp(40px, 5vw, 72px); } p { line-height: 1.6; max-width: 42ch; }
+small { font-weight: 600; } .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #633822; color: white; text-decoration: none; margin-top: 12px; transition: transform 180ms ease, background 180ms ease; }
+.button:hover { background: #492719; transform: translateY(-2px); } .button:active { transform: translateY(1px); }
+.band { background: #eadfce; } .service { border-top: 1px solid #a59480; padding-block: 15px; } .service p { margin: 5px 0 0; } .visit { padding-block: 90px; } footer { border-top: 1px solid #c7b8a5; padding-block: 24px; } footer p { max-width: none; font-size: .86rem; }
+@media (max-width: 680px) { .wrap { width: calc(100% - 36px); } .hero,.content { grid-template-columns: 1fr; } .hero img { aspect-ratio: 4 / 3; } .visit { padding-block: 60px; } }
+@media (prefers-reduced-motion: no-preference) { [data-enter] > div { animation: enter 420ms ease-out both; } @keyframes enter { from { opacity: 0; transform: translateY(8px); } } }
+</style>
+</head>
+<body>
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header><div class="wrap"><strong>Jonathas Design</strong><small>Demonstração de site</small></div></header>
+<main id="principal">
+<section class="wrap hero" data-enter>
+<div><h1>Barbearia na Aldeota</h1><p>Corte, barba e acabamento em Fortaleza. Veja como os serviços e o agendamento podem ficar juntos numa página.</p><a class="button" href="#servicos">Ver serviços</a></div>
+<img src="https://images.unsplash.com/photo-1776850476481-2bccba2e35c7?auto=format&amp;fit=crop&amp;q=80&amp;w=1100" alt="Barbeiros trabalhando em um salão" width="1100" height="1320" data-source="unsplash" data-subject="barbeiros trabalhando">
+</section>
+<section class="band" id="servicos"><div class="wrap content">
+<div><h2>Cortes e barba</h2><div class="service"><strong>Corte de cabelo</strong><p>Escolha o estilo com o barbeiro.</p></div><div class="service"><strong>Barba</strong><p>Apare o comprimento e defina o contorno.</p></div><div class="service"><strong>Corte e barba</strong><p>Combine os dois serviços no mesmo horário.</p></div><a class="button" href="#agendamento">Ver agendamento</a></div>
+<img src="https://images.unsplash.com/photo-1702865272115-5afdbae975af?auto=format&amp;fit=crop&amp;q=76&amp;w=900" alt="Cadeira de barbearia em frente ao espelho" width="900" height="900" loading="lazy" data-source="unsplash" data-subject="cadeira de barbearia">
+</div></section>
+<section class="wrap visit" id="agendamento"><h2>Agendamento pelo WhatsApp</h2><p>Na versão publicada para a barbearia, o cliente abre uma conversa com o número comercial já preenchido.</p><a class="button" href="https://www.instagram.com/jonathas.dsgn/">Falar com Jonathas</a></section>
+</main>
+<footer><div class="wrap"><p>Demonstração de Jonathas Design. Fotos ilustrativas de <a href="https://unsplash.com/photos/iOdWp__E6AA">Phillip Flores</a> e <a href="https://unsplash.com/photos/BBGyxhtPpC0">Redd Francisco</a> no Unsplash.</p></div></footer>
+</body>
+</html>

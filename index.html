@@ -7,14 +7,14 @@
 <meta name="page-type" content="place">
 <meta name="site-kind" content="other">
 <meta name="page-kind" content="place">
-<meta name="description" content="Conceito de site para uma barbearia na Aldeota, por Jonathas Design.">
+<meta name="description" content="Conceito de site para uma barbearia na Aldeota, ">
 <meta name="theme-color" content="#f7f0e3">
-<meta property="og:title" content="Barbearia na Aldeota | Jonathas Design">
+<meta property="og:title" content="Barbearia na Aldeota">
 <meta property="og:description" content="Serviços e agendamento em um conceito de site para barbearia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Barbearia na Aldeota | Jonathas Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Barbearia na Aldeota</title>
 <style>
 :root{color-scheme:light;--paper:#f7f0e3;--ink:#20251d;--line:#c4beaa;--accent:#b73527;--moss:#e0e6d0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-underline-offset:.24em}button,a{touch-action:manipulation}button,select{font:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
@@ -28,14 +28,29 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.82rem}
 @media(max-width:780px){.hero,.service-layout,.contact{grid-template-columns:1fr;min-height:0}.hero figure{aspect-ratio:5 / 4}.service-layout figure{aspect-ratio:4 / 3;max-height:none}.booking .cta{justify-self:stretch}.nav{gap:12px}.nav a{font-size:.8rem}.brand{letter-spacing:.04em}}
 @media(max-width:350px){.nav a:first-child{display:none}h1{font-size:57px}}
 @media(prefers-reduced-motion:no-preference){.hero-copy{animation:enter .55s ease-out both}.hero figure{animation:frame .7s ease-out both}img,.cta{transition:transform .24s ease,background .24s ease}figure:hover img{transform:scale(1.025)}.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(1px)}@keyframes enter{from{opacity:0;transform:translateY(10px)}}@keyframes frame{from{clip-path:inset(7% 0 0 0)}to{clip-path:inset(0)}}}
+
+:root{--paper:#fbf9f2;--ink:#141b13;--line:#d5d9cb;--accent:#233d2b;--moss:#e9eee1}
+.brand{letter-spacing:-.035em;text-transform:none;font-size:1rem;text-decoration:none}.brand span{font-weight:500}
+.wrap{width:min(1320px,calc(100% - clamp(32px,8vw,116px)))}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;text-transform:none;font-weight:800;letter-spacing:-.075em;line-height:.93}
+h1{font-size:clamp(53px,7.4vw,115px)}h2{font-size:clamp(42px,5.8vw,86px)}
+.hero{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(32px,5vw,84px);padding-block:clamp(28px,4vw,68px)}
+.hero figure{aspect-ratio:1.12 / 1;max-height:none;border-radius:30px}
+.hero img{object-position:53% center}.hero p{color:#525c50}.kicker{text-transform:none;letter-spacing:0;font-weight:600;color:#485746}
+.hero h1 span,.contact h2 span{color:#496447}.cta{border-radius:999px;padding-inline:22px;cursor:pointer}.cta:hover{background:#34523b}
+.service-layout{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,7vw,100px)}.service-layout figure{aspect-ratio:5 / 5.5;border-radius:26px;max-height:560px}
+.services{border:0;display:grid;gap:7px}.services button{padding:13px 16px;border:1px solid #b8c3af;border-radius:14px}.services button[aria-pressed=true]{background:#253c2a;border-color:#253c2a;color:#fff}.services button:not([aria-pressed=true]):hover{background:#f6f8f1;color:#263d28}
+.booking{background:#eef1e7;padding:clamp(16px,4vw,36px);border-radius:24px}.booking select,.booking output{background:#fffef9;border-radius:12px}.booking output{border:0}.copy-status{min-height:1.25em;font-size:.85rem}
+.watermark{position:fixed;z-index:2;right:12px;bottom:12px;padding:5px 9px;border-radius:999px;background:#222d23;color:#fff;font:600 .66rem/1.35 "DM Sans",sans-serif;opacity:.77;pointer-events:none}
+@media(max-width:780px){.hero,.service-layout{grid-template-columns:1fr}.hero figure{aspect-ratio:1.25;border-radius:20px}.service-layout figure{aspect-ratio:1.32;border-radius:20px}.booking .cta{justify-self:stretch}}
 </style>
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
-<header><div class="wrap"><span class="brand">Jonathas Design</span><nav class="nav" aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#principal">Barbearia<span> Aldeota</span></a><nav class="nav" aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></div></header>
 <main id="principal">
 <section class="wrap hero" data-enter>
-  <div class="hero-copy"><span class="kicker">Conceito de site · Fortaleza</span><h1>Barbearia <span>na Aldeota</span></h1><p>Escolha seu corte, barba ou os dois e consulte os horários pelo WhatsApp.</p><a class="cta" href="#servicos">Escolher serviço <span aria-hidden="true">↘</span></a></div>
+  <div class="hero-copy"><span class="kicker">Aldeota, Fortaleza</span><h1>Corte e barba <span>na Aldeota.</span></h1><p>Escolha seu corte, barba ou os dois e consulte os horários pelo WhatsApp.</p><a class="cta" href="#servicos">Escolher serviço <span aria-hidden="true">↘</span></a></div>
   <figure><img src="https://images.unsplash.com/photo-1776850476481-2bccba2e35c7?auto=format&amp;fit=crop&amp;q=80&amp;w=1400" alt="Barbeiros atendendo em um salão" width="1200" height="1272" fetchpriority="high" data-source="unsplash" data-subject="barbeiros em um salão"></figure>
 </section>
 <section class="service-band" id="servicos">
@@ -49,12 +64,13 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.82rem}
   </div>
 </section>
 <section class="wrap contact" id="agendamento">
-  <div><h2>Seu horário <span>pelo WhatsApp</span></h2><p>Experimente a mensagem que o cliente teria pronta ao pedir um horário.</p></div>
+  <div><h2>Seu horário <span>pelo WhatsApp</span></h2><p>Selecione o serviço e copie a mensagem para consultar a disponibilidade.</p></div>
   <div class="booking"><label for="servico">Serviço</label><select id="servico"><option value="corte de cabelo">Corte de cabelo</option><option value="barba">Barba</option><option value="corte e barba">Corte e barba</option></select>
-  <output id="mensagem" for="servico" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><a class="cta" href="https://www.instagram.com/jonathas.dsgn/">Pedir um site ao Jonathas <span aria-hidden="true">↗</span></a></div>
+  <output id="mensagem" for="servico" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><button class="cta" type="button" id="copiar">Copiar mensagem <span aria-hidden="true">↗</span></button><span class="copy-status" id="copy-status" role="status"></span></div>
 </section>
 </main>
-<footer><div class="wrap"><p>Demonstração de Jonathas Design. Fotos ilustrativas de <a href="https://unsplash.com/photos/iOdWp__E6AA">Phillip Flores</a> e <a href="https://unsplash.com/photos/BBGyxhtPpC0">Redd Francisco</a> no Unsplash.</p></div></footer>
+<div class="watermark" aria-label="Demonstração">Demonstração</div>
+<footer><div class="wrap"><p>Fotos ilustrativas de <a href="https://unsplash.com/photos/iOdWp__E6AA">Phillip Flores</a> e <a href="https://unsplash.com/photos/BBGyxhtPpC0">Redd Francisco</a> no Unsplash.</p></div></footer>
 <script>
 const options = document.querySelectorAll('[data-choice]');
 const select = document.querySelector('#servico');
@@ -73,6 +89,15 @@ function chooseService(service) {
 }
 options.forEach(option => option.addEventListener('click', () => chooseService(option.dataset.choice)));
 select.addEventListener('change', () => chooseService(select.value));
+document.querySelector('#copiar').addEventListener('click', async () => {
+  const status = document.querySelector('#copy-status');
+  try {
+    await navigator.clipboard.writeText(message.textContent);
+    status.textContent = 'Mensagem copiada.';
+  } catch {
+    status.textContent = 'Selecione o texto e copie manualmente.';
+  }
+});
 </script>
 </body>
 </html>

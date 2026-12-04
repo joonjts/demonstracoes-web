@@ -50,7 +50,7 @@ h1{font-size:clamp(53px,7.4vw,115px)}h2{font-size:clamp(42px,5.8vw,86px)}
 
 .hero h1{hyphens:auto}.service-layout{min-height:0;padding-block:clamp(46px,7vw,100px)}.service-layout h2{font-size:clamp(42px,6vw,83px)}.service-layout .booking{padding:0;background:transparent;gap:9px}.service-layout .booking output{min-height:0;border:1px solid var(--line);padding:13px 16px}.detail{min-height:0}.service-layout .copy-status{min-height:1.15em}
 .hero figure{aspect-ratio:1.05;border-radius:62px 14px 62px 14px}.hero h1{max-width:8ch}.service-band{border-top:1px solid var(--line)}.service-layout{grid-template-columns:.9fr 1.1fr}.service-layout figure{aspect-ratio:1.35}
-</style>
+.appointment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}.appointment label{display:grid;gap:4px}.appointment input{min-width:0;width:100%;font:inherit;min-height:46px;padding:8px;border:1px solid #818573;border-radius:10px;color:var(--ink);background:#fffef9}.availability{font-size:.85rem;margin:6px 0 0}.booking output{order:1}.booking .copy-status{order:2}</style>
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -66,7 +66,7 @@ h1{font-size:clamp(53px,7.4vw,115px)}h2{font-size:clamp(42px,5.8vw,86px)}
       <button type="button" data-choice="corte de cabelo" aria-pressed="true"><strong>Corte de cabelo</strong><span aria-hidden="true">↗</span></button>
       <button type="button" data-choice="barba" aria-pressed="false"><strong>Barba</strong><span aria-hidden="true">↗</span></button>
       <button type="button" data-choice="corte e barba" aria-pressed="false"><strong>Corte e barba</strong><span aria-hidden="true">↗</span></button>
-    </div><p class="detail" id="detalhe" aria-live="polite">Escolha o estilo e ajuste o acabamento com o barbeiro.</p><div class="booking" id="agendamento"><output id="mensagem" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><button class="cta" id="copiar" type="button">Copiar mensagem <span aria-hidden="true">↗</span></button><span class="copy-status" id="copy-status" role="status"></span></div></div>
+    </div><p class="detail" id="detalhe" aria-live="polite">Escolha o estilo e ajuste o acabamento com o barbeiro.</p><div class="booking" id="agendamento"><output id="mensagem" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><form id="pedido"><div class="appointment"><label>Dia<input type="date" id="dia" required></label><label>Horário<input type="time" id="hora" required></label></div><button class="cta" id="copiar" type="submit">Copiar pedido <span aria-hidden="true">↗</span></button><p class="availability">A barbearia confirma a disponibilidade.</p></form><span class="copy-status" id="copy-status" role="status"></span></div></div>
     <figure><img src="https://images.unsplash.com/photo-1702865272115-5afdbae975af?auto=format&amp;fit=crop&amp;q=78&amp;w=1100" alt="Cadeira de barbearia em frente ao espelho" width="1000" height="1200" loading="lazy" data-source="unsplash" data-subject="cadeira de barbearia"></figure>
   </div>
 </section>
@@ -78,6 +78,20 @@ h1{font-size:clamp(53px,7.4vw,115px)}h2{font-size:clamp(42px,5.8vw,86px)}
 const options = document.querySelectorAll('[data-choice]');
 const detail = document.querySelector('#detalhe');
 const message = document.querySelector('#mensagem');
+const day = document.querySelector('#dia');
+const time = document.querySelector('#hora');
+const statusMessage = document.querySelector('#copy-status');
+const whatsapp = null;
+let currentService = 'corte de cabelo';
+const localDate = new Intl.DateTimeFormat('fr-CA', {timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();
+const datePart = type => localDate.find(part => part.type === type).value;
+day.min = [datePart('year'), datePart('month'), datePart('day')].join('-');
+function refreshMessage() {
+  const date = day.value.split('-').reverse().join('/');
+  const requested = date && time.value ? ' para ' + date + ' às ' + time.value : '';
+  message.value = 'Oi! Gostaria de agendar ' + currentService + requested + '. Esse horário está disponível?';
+  statusMessage.textContent = '';
+}
 const descriptions = {
   'corte de cabelo': 'Escolha o estilo e ajuste o acabamento com o barbeiro.',
   barba: 'Defina o contorno e acerte o comprimento.',
@@ -85,19 +99,32 @@ const descriptions = {
 };
 function chooseService(service) {
   detail.textContent = descriptions[service];
-  message.value = 'Oi! Gostaria de marcar ' + service + '. Quais horários vocês têm disponíveis?';
+  currentService = service;
+  refreshMessage();
   options.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.choice === service)));
 }
 options.forEach(option => option.addEventListener('click', () => chooseService(option.dataset.choice)));
-document.querySelector('#copiar').addEventListener('click', async () => {
-  const status = document.querySelector('#copy-status');
+day.addEventListener('input', refreshMessage);
+time.addEventListener('input', refreshMessage);
+document.querySelector('#pedido').addEventListener('submit', async event => {
+  event.preventDefault();
+  refreshMessage();
+  if (whatsapp && !whatsapp.includes('/message/')) {
+    window.location.href = whatsapp + '?text=' + encodeURIComponent(message.value);
+    return;
+  }
   try {
-    await navigator.clipboard.writeText(message.textContent);
-    status.textContent = 'Mensagem copiada.';
+    await navigator.clipboard.writeText(message.value);
+    if (whatsapp) {
+      window.location.href = whatsapp;
+      return;
+    }
+    statusMessage.textContent = 'Pedido copiado.';
   } catch {
-    status.textContent = 'Selecione o texto e copie manualmente.';
+    statusMessage.textContent = 'Copie a mensagem manualmente.';
   }
 });
+refreshMessage();
 </script>
 </body>
 </html>

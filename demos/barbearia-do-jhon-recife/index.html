@@ -47,37 +47,35 @@ h1{font-size:clamp(53px,7.4vw,115px)}h2{font-size:clamp(42px,5.8vw,86px)}
 
 :root{--paper:#fcf7ed;--accent:#582a17;--moss:#f4e4d4}
 .hero h1 span,.contact h2 span{color:#9a492f}.booking{background:var(--moss)}.services button[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}.cta:hover{background:#9a492f}
+
+.hero h1{hyphens:auto}.service-layout{min-height:0;padding-block:clamp(46px,7vw,100px)}.service-layout h2{font-size:clamp(42px,6vw,83px)}.service-layout .booking{padding:0;background:transparent;gap:9px}.service-layout .booking output{min-height:0;border:1px solid var(--line);padding:13px 16px}.detail{min-height:0}.service-layout .copy-status{min-height:1.15em}
+.hero{grid-template-columns:1fr;gap:0;position:relative;min-height:0;padding-block:0;margin-block:30px 65px;border-radius:28px;overflow:hidden;background:#20140e}.hero figure{grid-area:1/1;aspect-ratio:auto;min-height:670px;border-radius:0}.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21130dec,#21130da8 48%,#21130d20)}.hero-copy{grid-area:1/1;z-index:1;color:white;padding:clamp(24px,6vw,90px);max-width:650px}.hero p,.hero .kicker{color:#f6e5d8}.hero h1{font-size:clamp(54px,7vw,108px)}.service-layout figure{grid-row:1;grid-column:1}.service-layout>div{grid-column:2}.hero .cta{background:#f0d3b9;color:#281b13}@media(max-width:780px){.hero figure{min-height:530px}.hero figure::after{background:linear-gradient(0deg,#21130df0,#21130d60 74%,#21130d22)}.hero-copy{align-self:end}.service-layout figure,.service-layout>div{grid-area:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
-<header><div class="wrap"><a class="brand" href="#principal">Barbearia do Jhon</a><nav class="nav" aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#principal">Barbearia do Jhon</a><nav class="nav" aria-label="Navegação principal"><a href="#servicos">Agendar</a><a href="#agendamento">Sua mensagem</a></nav></div></header>
 <main id="principal">
 <section class="wrap hero" data-enter>
-  <div class="hero-copy"><span class="kicker">Boa Viagem, Recife</span><h1>Barbearia do Jhon</h1><p>Escolha um serviço para preparar seu pedido de horário. Rua Bruno Veloso, Boa Viagem.</p><a class="cta" href="#servicos">Escolher serviço <span aria-hidden="true">↘</span></a></div>
+  <div class="hero-copy"><span class="kicker">Boa Viagem, Recife</span><h1>Barbearia do Jhon</h1><p>Escolha um serviço para preparar seu pedido de horário. Rua Bruno Veloso, Boa Viagem.</p><a class="cta" href="#servicos">Escolher e agendar <span aria-hidden="true">↘</span></a></div>
   <figure><img src="https://images.unsplash.com/photo-1776850476481-2bccba2e35c7?auto=format&amp;fit=crop&amp;q=80&amp;w=1400" alt="Barbeiros atendendo em um salão" width="1200" height="1272" fetchpriority="high" data-source="unsplash" data-subject="barbeiros em um salão"></figure>
 </section>
 <section class="service-band" id="servicos">
   <div class="wrap service-layout">
-    <div><h2>Cortes e barba</h2><div class="services" role="group" aria-label="Escolher serviço">
+    <div><h2>Escolha seu serviço</h2><div class="services" role="group" aria-label="Escolher serviço">
       <button type="button" data-choice="corte de cabelo" aria-pressed="true"><strong>Corte de cabelo</strong><span aria-hidden="true">↗</span></button>
       <button type="button" data-choice="barba" aria-pressed="false"><strong>Barba</strong><span aria-hidden="true">↗</span></button>
       <button type="button" data-choice="corte e barba" aria-pressed="false"><strong>Corte e barba</strong><span aria-hidden="true">↗</span></button>
-    </div><p class="detail" id="detalhe" aria-live="polite">Escolha o estilo e ajuste o acabamento com o barbeiro.</p><a class="cta" href="#agendamento">Simular agendamento <span aria-hidden="true">↘</span></a></div>
+    </div><p class="detail" id="detalhe" aria-live="polite">Escolha o estilo e ajuste o acabamento com o barbeiro.</p><div class="booking" id="agendamento"><output id="mensagem" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><button class="cta" id="copiar" type="button">Copiar mensagem <span aria-hidden="true">↗</span></button><span class="copy-status" id="copy-status" role="status"></span></div></div>
     <figure><img src="https://images.unsplash.com/photo-1702865272115-5afdbae975af?auto=format&amp;fit=crop&amp;q=78&amp;w=1100" alt="Cadeira de barbearia em frente ao espelho" width="1000" height="1200" loading="lazy" data-source="unsplash" data-subject="cadeira de barbearia"></figure>
   </div>
 </section>
-<section class="wrap contact" id="agendamento">
-  <div><h2>Seu horário <span>pelo WhatsApp</span></h2><p>Escolha um serviço e veja como sua mensagem de agendamento ficaria.</p></div>
-  <div class="booking"><label for="servico">Serviço</label><select id="servico"><option value="corte de cabelo">Corte de cabelo</option><option value="barba">Barba</option><option value="corte e barba">Corte e barba</option></select>
-  <output id="mensagem" for="servico" aria-live="polite">Oi! Gostaria de marcar corte de cabelo. Quais horários vocês têm disponíveis?</output><button class="cta" type="button" id="copiar">Copiar mensagem <span aria-hidden="true">↗</span></button><span class="copy-status" id="copy-status" role="status"></span></div>
-</section>
+
 </main>
 <div class="watermark" aria-label="Demonstração">Demonstração</div>
 <footer><div class="wrap"><p>Fotos ilustrativas de <a href="https://unsplash.com/photos/iOdWp__E6AA">Phillip Flores</a> e <a href="https://unsplash.com/photos/BBGyxhtPpC0">Redd Francisco</a> no Unsplash.</p></div></footer>
 <script>
 const options = document.querySelectorAll('[data-choice]');
-const select = document.querySelector('#servico');
 const detail = document.querySelector('#detalhe');
 const message = document.querySelector('#mensagem');
 const descriptions = {
@@ -86,13 +84,11 @@ const descriptions = {
   'corte e barba': 'Combine os dois serviços no mesmo horário.'
 };
 function chooseService(service) {
-  select.value = service;
   detail.textContent = descriptions[service];
   message.value = 'Oi! Gostaria de marcar ' + service + '. Quais horários vocês têm disponíveis?';
   options.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.choice === service)));
 }
 options.forEach(option => option.addEventListener('click', () => chooseService(option.dataset.choice)));
-select.addEventListener('change', () => chooseService(select.value));
 document.querySelector('#copiar').addEventListener('click', async () => {
   const status = document.querySelector('#copy-status');
   try {

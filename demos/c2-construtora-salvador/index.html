@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- lead: c2-construtora-salvador; criada: 2026-12-06; expira: 2026-12-20 -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Planejamento, gerenciamento e execução de obras."><title>C2 Construtora | Salvador, BA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Manrope:wght@400;650;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}.wrap{width:min(1220px,calc(100% - clamp(32px,9vw,120px)));margin-inline:auto}a{color:inherit;text-underline-offset:4px}button,select,input{font:inherit}:focus-visible{outline:3px solid #237669;outline-offset:3px}.skip{position:absolute;top:10px;left:10px;background:white;padding:10px;z-index:3;transform:translateY(-150%)}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:68px}header strong{font-weight:800}header a{display:inline-flex;align-items:center;min-height:44px;font-size:.87rem}
+.hero,.booking{display:grid;gap:clamp(24px,6vw,80px)}.hero{padding-block:clamp(32px,6vw,82px)}.hero img{display:block;width:100%;height:auto;object-fit:cover;background:var(--panel)}h1,h2{line-height:.97;letter-spacing:-.045em;text-wrap:balance;margin:0;font-size:clamp(45px,7vw,102px)}h2{font-size:clamp(37px,5.5vw,75px)}p{max-width:38ch;margin:16px 0 20px}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;background:var(--accent);color:#fff;padding:10px 22px;border:0;font-weight:800;cursor:pointer}.cta:hover{box-shadow:inset 0 0 0 2px #fff}
+.booking{grid-template-columns:.9fr 1.1fr;background:var(--panel);padding:clamp(20px,5.5vw,65px);scroll-margin-top:24px}form,label{display:grid;gap:6px;min-width:0}form{gap:12px}label{font-weight:650}select,input{min-height:48px;width:100%;min-width:0;background:#fff;color:var(--ink);border:1px solid var(--line);padding:9px 12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}output{display:block;font-size:.88rem;overflow-wrap:anywhere}output:empty{display:none}footer{padding:25px 0 42px;font-size:.82rem}.mark{position:fixed;right:12px;bottom:12px;background:var(--ink);color:#fff;padding:4px 9px;border-radius:24px;font-size:.69rem;pointer-events:none}
+:root{--paper:#f0f3e9;--ink:#192c26;--accent:#285746;--panel:#dfe8dc;--line:#afc3b0}h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400}.hero{grid-template-columns:1.08fr .92fr;align-items:end}.hero img{grid-area:1/1;aspect-ratio:1.12}.hero .intro{grid-area:1/2;padding-bottom:7%}
+@media(max-width:720px){.hero,.booking{grid-template-columns:1fr}.hero img,.hero .intro{grid-area:auto}.hero .intro{padding:0}.hero img{aspect-ratio:1.4}.fields{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){.intro h1{animation:chegar .4s ease-out both}@keyframes chegar{from{opacity:.7;transform:translateY(6px)}}}
+</style></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header><div class="wrap"><strong>C2 Construtora</strong><a href="#orcamento">Pedir orçamento</a></div></header>
+<main class="wrap" id="conteudo"><section class="hero"><div class="intro"><h1>Construção e reforma em Salvador</h1><p>Planejamento, gerenciamento e execução de obras.</p><a class="cta" href="#orcamento">Pedir orçamento</a></div><img src="https://images.unsplash.com/photo-1768321901705-e7879c7b9542?auto=format&amp;fit=crop&amp;q=78&amp;w=1280" alt="Interior em reforma, com estrutura exposta" width="1280" height="1050" fetchpriority="high"></section>
+<section class="booking" id="orcamento"><div><h2>Conte sobre sua obra</h2><p>Informe o serviço, o bairro e o prazo para preparar o pedido.</p></div><form id="pedido"><label>Serviço<select name="servico"><option>Construção</option><option>Reforma</option><option>Gerenciamento de obra</option></select></label><div class="fields"><label>Bairro da obra<input name="bairro" required maxlength="70"></label><label>Prazo previsto<input name="prazo" required maxlength="70"></label></div><button type="submit" class="cta">Preparar orçamento</button><output aria-live="polite" id="previa"></output><a id="zap" hidden target="_blank" rel="noopener noreferrer">Abrir pedido no WhatsApp</a></form></section></main>
+<footer class="wrap">Foto ilustrativa de <a href="https://unsplash.com/photos/lK7ezcfc2RY">Olek Buzunov, Unsplash</a>.</footer><span class="mark">Demonstração</span>
+<script>
+const form=document.querySelector('#pedido'), preview=document.querySelector('#previa'), link=document.querySelector('#zap');
+form.addEventListener('input',()=>{preview.value='';link.hidden=true;link.removeAttribute('href');});
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const data=new FormData(form), bairro=data.get('bairro').trim(), prazo=data.get('prazo').trim();
+  if (!bairro || !prazo) { preview.value='Preencha o bairro e o prazo da obra.'; form.elements[bairro?'prazo':'bairro'].focus(); return; }
+  const text='Olá! Gostaria de solicitar um orçamento. Serviço: '+data.get('servico')+'. Bairro da obra: '+bairro+'. Prazo previsto: '+prazo+'.';
+  preview.value=text;
+  link.href='https://wa.me/5571999669904?text='+encodeURIComponent(text);
+  link.hidden=false;
+});
+</script></body></html>
